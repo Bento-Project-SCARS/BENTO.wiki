@@ -46,15 +46,15 @@ The hard requirements are as follows:
 
     Edit the `config.json` file to their appropriate values.
 
-6. Select the database you want to use. See [Database Setup](./central-server-database-setup.md) for more
+6. Select the database you want to use. See [Database Setup](#database-setup) for more
    information.
 
-7. Select the object store you want to use. See [Object Store Setup](./central-server-object-store-setup.md)
+7. Select the object store you want to use. See [Object Store Setup](#object-store-setup)
    for more information.
 
-8. Set up [SMTP Connections](./central-server-smtp-connection.md).
+8. Set up [SMTP Connections](#smtp-connection).
 
-9. Enable [OAuth Integrations](./central-server-enabling-open-authentication.md).
+9. Enable [OAuth Integrations](#enabling-open-authentication-oauth).
 
 10. Run the FastAPI development server.
 
