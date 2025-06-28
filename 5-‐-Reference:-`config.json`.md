@@ -144,9 +144,9 @@ Configures the logging system.
 
 Defines the database configuration for the application. The system currently supports the following databases:
 
-- [[SQLite Database|sqlite-database]]
-- [[MySQL Database|mysql-database]]
-- [[PostgreSQL Database|PostgreSQL-database]]
+- [SQLite Database](#sqlite-database)
+- [MySQL Database](#mysql-database)
+- [PostgreSQL Database](#postgresql-database)
 
 The database type is specified in the configuration file, and each type has a specific configuration schema.
 
@@ -251,9 +251,9 @@ PostgreSQL is an open-source, object-relational database system known for its ro
 
 Configures the object storage system used to store files. These are used to store files such as images, exported reports, and other media. The system currently supports the following object stores:
 
-- [[Local Object Store|local-object-store]]
-- [[MinIO Object Store|minIO-object-store]]
-- [[Garage Object Store|garage-object-store]]
+- [Local Object Store](#local-object-store)
+- [MinIO Object Store](#minIO-object-store)
+- [Garage Object Store](#garage-object-store)
 
 ### Local Object Store
 
