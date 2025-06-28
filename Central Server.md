@@ -14,7 +14,7 @@ The hard requirements are as follows:
 - [Python](https://python.org/) 3.13.x
 - [uv](https://docs.astral.sh/uv/) >= 0.7.6
 
-## Central Server Development Setup
+## Development Setup
 
 1. Install the [required software](#requirements).
 2. Clone the repository.
