@@ -395,7 +395,7 @@ you can follow the steps below:
 
 5. Next, you will have to create a cluster layout.
 
-> [!question]
+> [!NOTE]
 > Creating a cluster layout for a Garage deployment means informing Garage of the disk space available on each node of the cluster as well as the zone (e.g. datacenter) each machine is located in.
 
 ```bash
