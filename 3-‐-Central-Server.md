@@ -484,7 +484,9 @@ configuration file:
         "port": 587,
         "from_address": "your_username@gmail.com",
         "username": "your_username@gmail.com",
-        "password": "your-app-password"
+        "password": "your-app-password",
+        "templates_dir": "./templates/mail/",
+        "templates_encoding": "utf-8"
     }
     /* ... */
 }
