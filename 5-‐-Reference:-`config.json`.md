@@ -366,7 +366,7 @@ Configures authentication settings, including OAuth integration and token expira
 | `encryption_secret_key`         | string  | The key used for token encryption (to be generated manually).            |
 | `signing_algorithm`             | string  | The algorithm used to sign JWT tokens (default: `HS256`).                |
 | `encryption_algorithm`          | string  | The algorithm used for token encryption (default: `A256GCM`).            |
-| `encrypt_jwt`                   | string  | Whether to return the access token as a JWT (False) or JWE (True).       |
+| `encrypt_jwt`                   | bool    | Whether to return the access token as a JWT (False) or JWE (True).       |
 | `access_token_expire_minutes`   | integer | Expiry time of the access token in minutes (default: `30`).              |
 | `refresh_token_expire_minutes`  | integer | Expiry time of the refresh token in minutes (default: `10080` - 7 days). |
 | `recovery_token_expire_minutes` | integer | Expiry time of the recovery token in minutes (default: `15`).            |
