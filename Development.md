@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD051 -->
+
 # Development
 
 ## Stacks

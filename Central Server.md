@@ -16,7 +16,7 @@ The hard requirements are as follows:
 
 ## Central Server Development Setup
 
-1. Install the [required software](#central-server-requirements).
+1. Install the [required software](#requirements).
 2. Clone the repository.
 
     ```bash
@@ -69,6 +69,31 @@ The hard requirements are as follows:
 > - username: `bento`
 > - password: `ProjectSCARS1`
 
+## Environment Variables
+
+The following environment variables are used by the central server
+to further configure its behavior. These variables are optional.
+
+| Environment Variable             | Value           | Description                                |
+| -------------------------------- | --------------- | ------------------------------------------ |
+| `CENTRAL_SERVER_CONFIG_FILE`     | `./config.json` | The path of the configuration file to use. |
+| `CENTRAL_SERVER_CONFIG_ENCODING` | `utf-8`         | The encoding of the configuration file.    |
+
+> [!TIP]
+> If you want to use a different configuration file, you can run the following:
+>
+> For _Linux_ users:
+>
+> ```bash
+> CENTRAL_SERVER_CONFIG_FILE=.config.dev.json uv run fastapi dev centralserver --host 0.0.0.0 --port 8081
+> ```
+>
+> For _Windows_ users:
+>
+> ```powershell
+> $env:CENTRAL_SERVER_CONFIG_FILE=".config.dev.json"; uv run fastapi dev centralserver --host 0.0.0.0 --port 8081
+> ```
+
 ## Resetting Central Server Data
 
 While contributing to the project, you might have to start your database and object store from scratch.
@@ -82,15 +107,15 @@ uv run ./scripts/clean.py
 uv run ./scripts/clean.py --config CONFIG_FILEPATH
 ```
 
-## Central Server Database Setup
+## Database Setup
 
 The central server supports the following databases:
 
-- [SQLite](#central-server-sqlite-database) (default)
-- [MySQL](#central-server-mysql-database)
-- [PostgreSQL](#central-server-postgresql-database)
+- [SQLite](#sqlite-database) (default)
+- [MySQL](#mysql-database)
+- [PostgreSQL](#postgresql-database)
 
-### Central Server SQLite Database
+### SQLite Database
 
 To start using SQLite, just edit `./CentralServer/config.json` and adjust the
 `database` property to use SQLite. The `connect_args` property is optional
@@ -120,7 +145,7 @@ This database is sufficient for development and testing purposes, but
 for production use, it is recommended to use MySQL or similar
 database server.
 
-### Central Server MySQL Database
+### MySQL Database
 
 Since SQLite is a file-based database and lacks the ability to run
 multiple instances, it is not suitable for production use which needs
@@ -185,7 +210,7 @@ containerized environment using Docker or Podman.
     }
     ```
 
-### Central Server PostgreSQL Database
+### PostgreSQL Database
 
 Another option is to use PostgreSQL as a database. Like the MySQL adapter,
 you can run PostgreSQL with minimal configuration by following these steps:
@@ -239,7 +264,7 @@ you can run PostgreSQL with minimal configuration by following these steps:
     }
     ```
 
-## Central Server Object Store Setup
+## Object Store Setup
 
 The central server supports the following object stores:
 
@@ -433,7 +458,7 @@ This command will...
     }
     ```
 
-## Central Server SMTP Connection
+## SMTP Connection
 
 To enable email notifications, password resets, and other email-related
 functionality, you have to connect the central server to an SMTP server.
