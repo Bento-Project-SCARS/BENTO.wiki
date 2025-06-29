@@ -46,7 +46,7 @@ This configuration file is used for the central server. Below is a detailed desc
         "encryption_algorithm": "A256GCM",
         "encrypt_jwt": true,
         "access_token_expire_minutes": 30,
-        "refresh_token_expire_minutes": 10080,
+        "refresh_token_expire_minutes": 129600,
         "recovery_token_expire_minutes": 15,
         "otp_nonce_expire_minutes": 5,
         "oauth": {
@@ -253,7 +253,7 @@ PostgreSQL is an open-source, object-relational database system known for its ro
 Configures the object storage system used to store files. These are used to store files such as images, exported reports, and other media. The system currently supports the following object stores:
 
 - [Local Object Store](#local-object-store)
-- [MinIO Object Store](#minIO-object-store)
+- [MinIO Object Store](#minio-object-store)
 - [Garage Object Store](#garage-object-store)
 
 ### Local Object Store
@@ -350,7 +350,7 @@ Configures authentication settings, including OAuth integration and token expira
     "encryption_algorithm": "A256GCM",
     "encrypt_jwt": true,
     "access_token_expire_minutes": 30,
-    "refresh_token_expire_minutes": 10080,
+    "refresh_token_expire_minutes": 129600,
     "recovery_token_expire_minutes": 15,
     "otp_nonce_expire_minutes": 5,
     "oauth": {
@@ -368,7 +368,7 @@ Configures authentication settings, including OAuth integration and token expira
 | `encryption_algorithm`          | string  | The algorithm used for token encryption (default: `A256GCM`).            |
 | `encrypt_jwt`                   | bool    | Whether to return the access token as a JWT (False) or JWE (True).       |
 | `access_token_expire_minutes`   | integer | Expiry time of the access token in minutes (default: `30`).              |
-| `refresh_token_expire_minutes`  | integer | Expiry time of the refresh token in minutes (default: `10080` - 7 days). |
+| `refresh_token_expire_minutes`  | integer | Expiry time of the refresh token in minutes (default: `129600` - 90 days). |
 | `recovery_token_expire_minutes` | integer | Expiry time of the recovery token in minutes (default: `15`).            |
 | `otp_nonce_expire_minutes`      | integer | Expiry time for OTP nonces in minutes (default: `5`).                    |
 | `oauth`                         | object  | OAuth provider configurations (Google, Microsoft, Facebook).             |
