@@ -16,7 +16,7 @@ and is run via [NodeJS](https://nodejs.org) v23.6.0 or
 2. Clone the repository.
 
     ```bash
-    git clone https://github.com/Chris1320/ProjectSCARS.git
+    git clone https://github.com/Bento-Project-SCARS/ProjectSCARS.git
     ```
 
 3. Navigate to the `WebClient` directory.
@@ -53,5 +53,5 @@ bun run clientgen  # For Bun users
 ```
 
 > [!TIP]
-> 
+>
 > Make sure that the central server is running first!

@@ -11,8 +11,8 @@ storing the submitted data of canteen managers.
 
 The hard requirements are as follows:
 
-- [Python](https://python.org/) 3.13.x
-- [uv](https://docs.astral.sh/uv/) >= 0.7.6
+-   [Python](https://python.org/) 3.13.x
+-   [uv](https://docs.astral.sh/uv/) >= 0.7.6
 
 ## Development Setup
 
@@ -20,7 +20,7 @@ The hard requirements are as follows:
 2. Clone the repository.
 
     ```bash
-    git clone https://github.com/Chris1320/ProjectSCARS.git
+    git clone https://github.com/Bento-Project-SCARS/ProjectSCARS.git
     ```
 
 3. Navigate to the `CentralServer` directory.
@@ -66,8 +66,8 @@ The hard requirements are as follows:
 > [!IMPORTANT]
 > The default credentials are:
 >
-> - username: `bento`
-> - password: `ProjectSCARS1`
+> -   username: `bento`
+> -   password: `ProjectSCARS1`
 
 ## Environment Variables
 
@@ -111,9 +111,9 @@ uv run ./scripts/clean.py --config CONFIG_FILEPATH
 
 The central server supports the following databases:
 
-- [SQLite](#sqlite-database) (default)
-- [MySQL](#mysql-database)
-- [PostgreSQL](#postgresql-database)
+-   [SQLite](#sqlite-database) (default)
+-   [MySQL](#mysql-database)
+-   [PostgreSQL](#postgresql-database)
 
 ### SQLite Database
 
@@ -268,9 +268,10 @@ you can run PostgreSQL with minimal configuration by following these steps:
 
 The central server supports the following object stores:
 
-- [Local file object store](#local-file-object-store) (default)
-- [MinIO S3-Compatible Object Store](#minio-s3-compatible-object-store)
-- [Garage S3-Compatible Object Store](#garage-s3-compatible-object-store)
+-   [Local file object store](#local-file-object-store) (default)
+-   [MinIO S3-Compatible Object Store](#minio-s3-compatible-object-store)
+-   [Garage S3-Compatible Object Store](#garage-s3-compatible-object-store)
+-   [Cloudflare R2 Object Store](#cloudflare-r2-object-store)
 
 ### Local File Object Store
 
@@ -404,8 +405,8 @@ docker exec -ti CONTAINER_NAME /garage layout assign -z ph1 -c 5G NODE_ID
 
 This command will...
 
-- Set the zone of the node to _ph1_ (`-z ph1`)
-- Set the capacity of the node to _5G_ (`-c 5G`)
+-   Set the zone of the node to _ph1_ (`-z ph1`)
+-   Set the capacity of the node to _5G_ (`-c 5G`)
 
     You will have to adjust the values to your needs. `NODE_ID` is the ID shown in the `garage status` command (first column).
 
@@ -457,6 +458,31 @@ This command will...
         /* ... */
     }
     ```
+
+### Cloudflare R2 Object Store
+
+Cloudflare R2 is a free S3-compatible object store that can be used with the central server.
+To use Cloudflare R2, you can follow the steps below:
+
+1. Create a new Cloudflare R2 bucket in your Cloudflare account.
+2. Create a new API key in your Cloudflare account.
+3. Edit `./CentralServer/config.json` and adjust the `object_store` to match the following structure:
+
+```jsonc
+{
+    /* ... */
+    "object_store": {
+        "type": "minio",
+        "config": {
+            "endpoint": "https://YOUR_ACCOUNT_ID.r2.cloudflarestorage.com",
+            "access_key": "YOUR_ACCESS_KEY",
+            "secret_key": "YOUR_SECRET_KEY",
+            "secure": true
+        }
+    }
+    /* ... */
+}
+```
 
 ## SMTP Connection
 
