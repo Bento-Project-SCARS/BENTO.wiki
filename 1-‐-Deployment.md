@@ -1,5 +1,7 @@
 # Deployment
 
+## Deployment via Containers
+
 Bento provides a `compose.yml` file for [Docker](https://www.docker.com/) or [Podman](https://podman.io/).
 To deploy the system in production mode, follow the steps below:
 
