@@ -17,11 +17,13 @@ To deploy the system in production mode, follow the steps below:
     cd ./ProjectSCARS
     ```
 
-3. Create a configuration file for production use and edit it with the proper values.
+3. Create a configuration file and a `.env` file for production use and edit it with the proper values.
 
     ```bash
     cp ./CentralServer/.config.example.json ./CentralServer/config.prod.json
+    cp ./WebClient/.env.prod.example ./WebClient/.env.prod
     notepad ./CentralServer/config.prod.json  # Or open and edit it with your preferred text editor
+    notepad ./WebClient/.env.prod
     ```
 
 4. Build the images and deploy the stack.
