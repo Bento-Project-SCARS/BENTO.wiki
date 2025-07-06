@@ -32,7 +32,13 @@ and is run via [NodeJS](https://nodejs.org) v23.6.0 or
     bun install  # For bun users
     ```
 
-5. Run the development server.
+5. Create a `.env` file in `WebClient/` and edit it accordingly.
+
+    ```bash
+    cp .env.example .env
+    ```
+
+6. Run the development server.
 
     ```bash
     npm run dev  # For npm users
