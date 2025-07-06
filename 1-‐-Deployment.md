@@ -52,14 +52,14 @@ Bento can also be deployed on [Render](https://render.com/). Follow these steps:
 3. Select the GitHub repository `Bento-Project-SCARS/ProjectSCARS`.
 4. Match the following configuration settings:
 
-| Setting        | Value                                                  |
-| -------------- | ------------------------------------------------------ |
-| Name           | `ProjectSCARS-centralserver`                           |
-| Language       | `Python 3`                                             |
-| Branch         | `stable`                                               |
-| Root Directory | `CentralServer`                                        |
-| Build Command  | `uv sync`                                              |
-| Start Command  | `uv run uvicorn centralserver:app --host --port $PORT` |
+| Setting        | Value                                                          |
+| -------------- | -------------------------------------------------------------- |
+| Name           | `ProjectSCARS-centralserver`                                   |
+| Language       | `Python 3`                                                     |
+| Branch         | `stable`                                                       |
+| Root Directory | `CentralServer`                                                |
+| Build Command  | `uv sync`                                                      |
+| Start Command  | `uv run uvicorn centralserver:app --host 0.0.0.0 --port $PORT` |
 
 5. Add the following environment variables:
 
