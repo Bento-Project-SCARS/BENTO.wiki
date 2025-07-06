@@ -34,25 +34,71 @@ To deploy the system in production mode, follow the steps below:
 
 ## Deployment via Render
 
-Bento can also be deployed on [Render](https://render.com/) and Cloudflare Workers/R2. Follow these steps:
+Bento can also be deployed on [Render](https://render.com/). Follow these steps:
 
--   Object Store Setup
-    1. Login to your Cloudflare account.
-    2. Create a new Cloudflare R2 API key
-    3. Set `object_store` in your configuration file to the appropriate values for your Cloudflare R2 bucket. (See [Object Store Setup](3---central-server#object-store-setup))
--   PostgreSQL Database Setup
-    1. Create a new Postgres Database on Render.
-    2. Set `database` in your configuration file to the appropriate values for your Render database. (See [PostgreSQL Setup](3---central-server#postgresql-database))
--   Central Server Configuration
-    1. In your configuration file, set `logging.file_logging_enabled` to `false` to disable file logging.
--   Central Server Deployment
-    1. Create a new Web Service on Render.
-    2. Select the GitHub repository `Bento-Project-SCARS/ProjectSCARS`.
-    3. Select the `stable` branch for production deployment.
-    4. Set `CentralServer` as the root directory.
-    5. Add `CENTRAL_SERVER_CONFIG_FILE=/etc/secrets/config.json` to the environment variables.
-    6. Expand "Advanced" and add a secret file with the name `config.json` and the content of your configuration file.
-    7. Set "Health Check Path" to `/healthcheck`.
--   Web Client Deployment
-    1. Login to your Cloudflare account in Wrangler.
-    2. Run `bun run deploy` to deploy the web client to Cloudflare Workers.
+### Prerequisites
+
+1. Get your database ready. You can use [Render's PostgreSQL](https://render.com/docs/databases)
+   service and set up Bento by following [the database setup documentation](3---central-server#postgresql-database)
+2. Get your object store ready. You can use [Cloudflare R2](https://www.cloudflare.com/products/r2/) and set up
+   Bento by following [the object store setup documentation](3---central-server#object-store-setup).
+
+### Deploying the Central Server
+
+1. Create a new Render account or log in to your existing account.
+2. Create a new Web Service.
+3. Select the GitHub repository `Bento-Project-SCARS/ProjectSCARS`.
+4. Match the following configuration settings:
+
+| Setting        | Value                                                  |
+| -------------- | ------------------------------------------------------ |
+| Name           | `ProjectSCARS-centralserver`                           |
+| Language       | `Python 3`                                             |
+| Branch         | `stable`                                               |
+| Root Directory | `CentralServer`                                        |
+| Build Command  | `uv sync`                                              |
+| Start Command  | `uv run uvicorn centralserver:app --host --port $PORT` |
+
+5. Add the following environment variables:
+
+| Variable Name                | Value                      |
+| ---------------------------- | -------------------------- |
+| `CENTRAL_SERVER_CONFIG_FILE` | `/etc/secrets/config.json` |
+
+6. Expand "Advanced" and add a secret file with the name `config.json` and
+   put the content of your configuration file as its value.
+
+> [!NOTE]
+> In your configuration file, set `logging.file_logging_enabled` to `false` to disable file logging.
+
+7. Set "Health Check Path" to `/api/v1/healthcheck`.
+8. Click "Deploy Web Service" to start the deployment.
+9. Wait for the deployment to complete. You can check the logs for any issues.
+
+### Deploying the Web Client
+
+1. Create a new Render account or log in to your existing account.
+2. Create a new Web Service.
+3. Select the GitHub repository `Bento-Project-SCARS/ProjectSCARS`.
+4. Match the following configuration settings:
+
+| Setting        | Value                             |
+| -------------- | --------------------------------- |
+| Name           | `ProjectSCARS`                    |
+| Language       | `Node`                            |
+| Branch         | `stable`                          |
+| Root Directory | `WebClient`                       |
+| Build Command  | `bun install && bun run build`    |
+| Start Command  | `node .next/standalone/server.js` |
+
+5. Add the following environment variables:
+
+| Variable Name             | Value                                                                                   |
+| ------------------------- | --------------------------------------------------------------------------------------- |
+| `NODE_ENV`                | `production`                                                                            |
+| `LOG_LEVEL`               | `info`                                                                                  |
+| `ENABLE_REACT_SCAN`       | `false`                                                                                 |
+| `CENTRAL_SERVER_ENDPOINT` | The URL of your Central Server, e.g., `https://projectscars-centralserver.onrender.com` |
+
+6. Click "Deploy Web Service" to start the deployment.
+7. Wait for the deployment to complete. You can check the logs for any issues.

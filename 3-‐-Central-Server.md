@@ -1,11 +1,11 @@
 # Central Server
 
 The central server is written in Python using the FastAPI framework and
-utilizes SQLite or MySQL as its database, depending on the selected
-configuration. It also uses either a pure-Python file object storage
-or a third-party S3-compatible object storage for storing user avatars
-and exported PDFs. It is responsible for handling the backend logic and
-storing the submitted data of canteen managers.
+utilizes SQLite, MySQL, or PostgreSQL as its database, depending on the
+selected configuration. It also uses either a pure-Python file object
+storage or a third-party S3-compatible object storage for storing user
+avatars and exported PDFs. It is responsible for handling the backend
+logic and storing the submitted data of canteen managers.
 
 ## Requirements
 
@@ -60,6 +60,7 @@ The hard requirements are as follows:
 
     ```bash
     uv run fastapi dev centralserver --host 0.0.0.0 --port 8081  # Run it using fastapi
+    uv run uvicorn centralserver:app --host --port 8081  # Run it using uvicorn
     uv run -m centralserver  # Run the server directly (using `config.json` values for host and port)
     ```
 
@@ -483,6 +484,11 @@ To use Cloudflare R2, you can follow the steps below:
     /* ... */
 }
 ```
+
+> [!NOTE]
+> The object store type is set to `minio` because Cloudflare R2 is S3-compatible and can be used
+> with the MinIO client. This is not a typographical error, but rather a design choice to
+> maintain compatibility with the existing MinIO implementation in the central server.
 
 ## SMTP Connection
 
