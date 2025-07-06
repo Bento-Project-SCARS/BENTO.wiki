@@ -95,13 +95,13 @@ Bento can also be deployed on [Render](https://render.com/). Follow these steps:
 
 5. Add the following environment variables:
 
-| Variable Name             | Value                                                                                                         |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `NODE_ENV`                | `production`                                                                                                  |
-| `LOG_LEVEL`               | `info`                                                                                                        |
-| `ENABLE_REACT_SCAN`       | `false`                                                                                                       |
-| `CENTRAL_SERVER_ENDPOINT` | The URL of your Central Server + `/api` endpoint, e.g., `https://projectscars-centralserver.onrender.com/api` |
-| `PORT`                    | `8080`                                                                                                        |
+| Variable Name                         | Value                                                                                                         |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                            | `production`                                                                                                  |
+| `LOG_LEVEL`                           | `info`                                                                                                        |
+| `ENABLE_REACT_SCAN`                   | `false`                                                                                                       |
+| `NEXT_PUBLIC_CENTRAL_SERVER_ENDPOINT` | The URL of your Central Server + `/api` endpoint, e.g., `https://projectscars-centralserver.onrender.com/api` |
+| `PORT`                                | `8080`                                                                                                        |
 
 6. Click "Deploy Web Service" to start the deployment.
 7. Wait for the deployment to complete. You can check the logs for any issues.
