@@ -22,3 +22,6 @@ This project uses the following stack:
   - [React](https://react.dev/)
   - [TailwindCSS](https://tailwindcss.com/)
   - [NextJS](https://nextjs.org/)
+- Deployment
+  - [Render](https://render.com/)
+  - [Cloudflare R2](https://www.cloudflare.com/developer-platform/products/r2/)
