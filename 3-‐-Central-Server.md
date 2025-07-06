@@ -60,7 +60,7 @@ The hard requirements are as follows:
 
     ```bash
     uv run fastapi dev centralserver --host 0.0.0.0 --port 8081  # Run it using fastapi
-    uv run uvicorn centralserver:app --host --port 8081  # Run it using uvicorn
+    uv run uvicorn centralserver:app --host 0.0.0.0 --port 8081  # Run it using uvicorn
     uv run -m centralserver  # Run the server directly (using `config.json` values for host and port)
     ```
 
