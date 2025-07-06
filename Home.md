@@ -2,20 +2,20 @@
 
 <div align="center">
     <a href="https://github.com/Bento-Project-SCARS/ProjectSCARS">
-        <img src="https://raw.githubusercontent.com/Chris1320/ProjectSCARS/3686d8959946b31114ca8e45afde372896ad672f/WebClient/public/assets/logos/BENTO.svg" alt="Bento Logo" width="15%" height="auto" />
+        <img src="https://raw.githubusercontent.com/Bento-Project-SCARS/ProjectSCARS/3686d8959946b31114ca8e45afde372896ad672f/WebClient/public/assets/logos/BENTO.svg" alt="Bento Logo" width="15%" height="auto" />
     </a>
     <h1>
         Bento
         <a href="https://github.com/Bento-Project-SCARS/ProjectSCARS/tags">
-            <img src="https://img.shields.io/github/v/tag/Chris1320/ProjectSCARS?sort=semver&filter=v*&style=flat&label=&color=0a0a0a" alt="Latest Version" />
+            <img src="https://img.shields.io/github/v/tag/Bento-Project-SCARS/ProjectSCARS?sort=semver&filter=v*&style=flat&label=&color=0a0a0a" alt="Latest Version" />
         </a>
     </h1>
-    <a href="https://github.com/Bento-Project-SCARS/ProjectSCARS/commits"><img src="https://img.shields.io/github/last-commit/Chris1320/ProjectSCARS?label=Last%20Commit&style=flat" alt="GitHub Last Commit" /></a>
-    <a href="https://github.com/Bento-Project-SCARS/ProjectSCARS/issues"><img src="https://img.shields.io/github/issues/Chris1320/ProjectSCARS?label=Issues&style=flat" alt="GitHub Issues or Pull Requests" /></a>
-    <a href="https://github.com/Bento-Project-SCARS/ProjectSCARS/actions/workflows/lint.yml"><img src="https://img.shields.io/github/actions/workflow/status/Chris1320/ProjectSCARS/lint.yml?flat&label=Codebase%20Style" alt="Linter Results" /></a>
-    <a href="https://codecov.io/gh/Chris1320/ProjectSCARS"><img src="https://img.shields.io/codecov/c/github/Chris1320/ProjectSCARS?token=BJWS49M1DI&style=flat&label=Code%20Coverage" alt="Code Coverage" /></a>
-    <a href="https://github.com/Bento-Project-SCARS/ProjectSCARS"><img src="https://img.shields.io/github/languages/code-size/Chris1320/ProjectSCARS?label=Repo%20Size&style=flat" alt="GitHub Repository Size" /></a>
-    <a href="https://github.com/Bento-Project-SCARS/ProjectSCARS/milestone/2"><img src="https://img.shields.io/github/milestones/progress-percent/Chris1320/ProjectSCARS/2?style=flat&label=Completed&color=orange" alt="Project Milestone Progress" /></a>
+    <a href="https://github.com/Bento-Project-SCARS/ProjectSCARS/commits"><img src="https://img.shields.io/github/last-commit/Bento-Project-SCARS/ProjectSCARS?label=Last%20Commit&style=flat" alt="GitHub Last Commit" /></a>
+    <a href="https://github.com/Bento-Project-SCARS/ProjectSCARS/issues"><img src="https://img.shields.io/github/issues/Bento-Project-SCARS/ProjectSCARS?label=Issues&style=flat" alt="GitHub Issues or Pull Requests" /></a>
+    <a href="https://github.com/Bento-Project-SCARS/ProjectSCARS/actions/workflows/lint.yml"><img src="https://img.shields.io/github/actions/workflow/status/Bento-Project-SCARS/ProjectSCARS/lint.yml?flat&label=Codebase%20Style" alt="Linter Results" /></a>
+    <a href="https://codecov.io/gh/Bento-Project-SCARS/ProjectSCARS"><img src="https://img.shields.io/codecov/c/github/Bento-Project-SCARS/ProjectSCARS?token=BJWS49M1DI&style=flat&label=Code%20Coverage" alt="Code Coverage" /></a>
+    <a href="https://github.com/Bento-Project-SCARS/ProjectSCARS"><img src="https://img.shields.io/github/languages/code-size/Bento-Project-SCARS/ProjectSCARS?label=Repo%20Size&style=flat" alt="GitHub Repository Size" /></a>
+    <a href="https://github.com/Bento-Project-SCARS/ProjectSCARS/milestone/2"><img src="https://img.shields.io/github/milestones/progress-percent/Bento-Project-SCARS/ProjectSCARS/2?style=flat&label=Completed&color=orange" alt="Project Milestone Progress" /></a>
 </div>
 
 **Bento** is a School Canteen Automated Reporting System for the Department
