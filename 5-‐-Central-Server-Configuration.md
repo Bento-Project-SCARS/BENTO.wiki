@@ -16,6 +16,7 @@ This configuration file is used for the central server. Below is a detailed desc
         "base_url": "http://localhost:8080"
     },
     "logging": {
+        "file_logging_enabled": true,
         "filepath": "./logs/centralserver.log",
         "max_bytes": 10485760,
         "backup_count": 5,
@@ -123,6 +124,7 @@ Configures the logging system.
 
 ```jsonc
 "logging": {
+    "file_logging_enabled": true,
     "filepath": "./logs/centralserver.log",
     "max_bytes": 10485760,
     "backup_count": 5,
@@ -132,14 +134,15 @@ Configures the logging system.
 }
 ```
 
-| Key            | Type    | Description                                                                                                                  |
-| -------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `filepath`     | string  | The path to the log file where server logs will be stored (default: `./logs/centralserver.log`).                             |
-| `max_bytes`    | integer | The maximum file size (in bytes) before creating a new log file. Default is `10485760` (10 MB).                              |
-| `backup_count` | integer | The number of backup log files to keep before overwriting old ones. Default is `5`.                                          |
-| `encoding`     | string  | The encoding used for the log files (default: `utf-8`).                                                                      |
-| `log_format`   | string  | The format of the log messages. Uses Python's `logging` format. Default is `%(asctime)s:%(name)s:%(levelname)s:%(message)s`. |
-| `date_format`  | string  | The format for date/time in the log entries. Default is `"%d-%m-%y_%H-%M-%S"`.                                               |
+| Key                    | Type    | Description                                                                                                                  |
+| ---------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `file_logging_enabled` | bool | If set to false, do not save the logs to file. `filepath`, `max_bytes`, and `backup_count` are ignored.
+| `filepath`             | string  | The path to the log file where server logs will be stored (default: `./logs/centralserver.log`).                             |
+| `max_bytes`            | integer | The maximum file size (in bytes) before creating a new log file. Default is `10485760` (10 MB).                              |
+| `backup_count`         | integer | The number of backup log files to keep before overwriting old ones. Default is `5`.                                          |
+| `encoding`             | string  | The encoding used for the log files (default: `utf-8`).                                                                      |
+| `log_format`           | string  | The format of the log messages. Uses Python's `logging` format. Default is `%(asctime)s:%(name)s:%(levelname)s:%(message)s`. |
+| `date_format`          | string  | The format for date/time in the log entries. Default is `"%d-%m-%y_%H-%M-%S"`.                                               |
 
 ## 4. **database**
 
