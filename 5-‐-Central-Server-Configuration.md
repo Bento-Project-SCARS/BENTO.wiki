@@ -259,6 +259,25 @@ Configures the object storage system used to store files. These are used to stor
 - [MinIO Object Store](#minio-object-store)
 - [Garage Object Store](#garage-object-store)
 
+> [!WARNING]
+>
+> All object store adapters have the following settings:
+>
+> ```jsonc
+> "config": {
+>     "max_file_size": 2097152,
+>     "min_image_size": 256,
+>     "allowed_image_types": ["png", "jpeg", "jpg", "webp"],
+>     /* ... */
+> }
+> ```
+>
+> | Key                   | Type    | Description                                                  |
+> | --------------------- | ------- | ------------------------------------------------------------ |
+> | `max_file_size`       | integer | The maximum avatar file size the central server will accept. |
+> | `min_image_size`      | integer | The minimum pixel size of the avatar to accept.              |
+> | `allowed_image_types` | array   | A list of allowed filetypes to be used as avatar.            |
+
 ### Local Object Store
 
 The local object storage is a pure-Python implementation of the object store that allows you to store files on the server's local filesystem.
