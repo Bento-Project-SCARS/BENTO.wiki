@@ -174,12 +174,12 @@ SQLite is a self-contained, serverless database engine, which stores data in a s
 }
 ```
 
-| Key            | Type   | Description                                              |
-| -------------- | ------ | -------------------------------------------------------- |
-| `type`         | string | The database type, set to `"sqlite"` for SQLite.         |
-| `config`       | object | Configuration specific to the SQLite database.           |
-| `filepath`     | string | The path to the SQLite database file.                    |
-| `connect_args` | object | Optional additional connection arguments for SQLAlchemy. |
+| Key                   | Type   | Description                                              |
+| --------------------- | ------ | -------------------------------------------------------- |
+| `type`                | string | The database type, set to `"sqlite"` for SQLite.         |
+| `config`              | object | Configuration specific to the SQLite database.           |
+| `config.filepath`     | string | The path to the SQLite database file.                    |
+| `config.connect_args` | object | Optional additional connection arguments for SQLAlchemy. |
 
 ### MySQL Database
 
@@ -205,16 +205,16 @@ MySQL is a widely-used relational database management system that offers scalabi
 }
 ```
 
-| Key            | Type    | Description                                              |
-| -------------- | ------- | -------------------------------------------------------- |
-| `type`         | string  | The database type, set to `"mysql"` for MySQL.           |
-| `config`       | object  | Configuration specific to the MySQL database.            |
-| `username`     | string  | The MySQL username.                                      |
-| `password`     | string  | The password for the MySQL user.                         |
-| `host`         | string  | The hostname or IP address of the MySQL server.          |
-| `port`         | integer | The port for MySQL (default: `3306`).                    |
-| `database`     | string  | The name of the database to use.                         |
-| `connect_args` | object  | Optional additional connection arguments for SQLAlchemy. |
+| Key                   | Type    | Description                                              |
+| --------------------- | ------- | -------------------------------------------------------- |
+| `type`                | string  | The database type, set to `"mysql"` for MySQL.           |
+| `config`              | object  | Configuration specific to the MySQL database.            |
+| `config.username`     | string  | The MySQL username.                                      |
+| `config.password`     | string  | The password for the MySQL user.                         |
+| `config.host`         | string  | The hostname or IP address of the MySQL server.          |
+| `config.port`         | integer | The port for MySQL (default: `3306`).                    |
+| `config.database`     | string  | The name of the database to use.                         |
+| `config.connect_args` | object  | Optional additional connection arguments for SQLAlchemy. |
 
 ### PostgreSQL Database
 
@@ -240,16 +240,16 @@ PostgreSQL is an open-source, object-relational database system known for its ro
 }
 ```
 
-| Key            | Type    | Description                                              |
-| -------------- | ------- | -------------------------------------------------------- |
-| `type`         | string  | The database type, set to `"postgres"` for PostgreSQL.   |
-| `config`       | object  | Configuration specific to the PostgreSQL database.       |
-| `username`     | string  | The PostgreSQL username.                                 |
-| `password`     | string  | The password for the PostgreSQL user.                    |
-| `host`         | string  | The hostname or IP address of the PostgreSQL server.     |
-| `port`         | integer | The port for PostgreSQL (default: `5432`).               |
-| `database`     | string  | The name of the database to use.                         |
-| `connect_args` | object  | Optional additional connection arguments for SQLAlchemy. |
+| Key                   | Type    | Description                                              |
+| --------------------- | ------- | -------------------------------------------------------- |
+| `type`                | string  | The database type, set to `"postgres"` for PostgreSQL.   |
+| `config`              | object  | Configuration specific to the PostgreSQL database.       |
+| `config.username`     | string  | The PostgreSQL username.                                 |
+| `config.password`     | string  | The password for the PostgreSQL user.                    |
+| `config.host`         | string  | The hostname or IP address of the PostgreSQL server.     |
+| `config.port`         | integer | The port for PostgreSQL (default: `5432`).               |
+| `config.database`     | string  | The name of the database to use.                         |
+| `config.connect_args` | object  | Optional additional connection arguments for SQLAlchemy. |
 
 ## 5. **object_store**
 
@@ -276,11 +276,11 @@ The local object storage is a pure-Python implementation of the object store tha
 }
 ```
 
-| Key        | Type   | Description                                                |
-| ---------- | ------ | ---------------------------------------------------------- |
-| `type`     | string | The object store type, set to `"local"` for local storage. |
-| `config`   | object | Configuration specific to local storage.                   |
-| `filepath` | string | The path where files will be stored.                       |
+| Key               | Type   | Description                                                |
+| ----------------- | ------ | ---------------------------------------------------------- |
+| `type`            | string | The object store type, set to `"local"` for local storage. |
+| `config`          | object | Configuration specific to local storage.                   |
+| `config.filepath` | string | The path where files will be stored.                       |
 
 ### MinIO Object Store
 
@@ -302,14 +302,14 @@ MinIO is an open-source object storage server compatible with the Amazon S3 API.
 }
 ```
 
-| Key          | Type   | Description                                                |
-| ------------ | ------ | ---------------------------------------------------------- |
-| `type`       | string | The object store type, set to `"minio"` for MinIO.         |
-| `config`     | object | Configuration specific to MinIO storage.                   |
-| `endpoint`   | string | The endpoint of the MinIO server (e.g., `localhost:9000`). |
-| `access_key` | string | The access key for MinIO authentication.                   |
-| `secret_key` | string | The secret key for MinIO authentication.                   |
-| `secure`     | bool   | Whether to use HTTPS (default: `false`).                   |
+| Key                 | Type   | Description                                                |
+| ------------------- | ------ | ---------------------------------------------------------- |
+| `type`              | string | The object store type, set to `"minio"` for MinIO.         |
+| `config`            | object | Configuration specific to MinIO storage.                   |
+| `config.endpoint`   | string | The endpoint of the MinIO server (e.g., `localhost:9000`). |
+| `config.access_key` | string | The access key for MinIO authentication.                   |
+| `config.secret_key` | string | The secret key for MinIO authentication.                   |
+| `config.secure`     | bool   | Whether to use HTTPS (default: `false`).                   |
 
 ### Garage Object Store
 
@@ -331,14 +331,14 @@ Garage is a distributed object storage system. It provides an alternative to Min
 }
 ```
 
-| Key          | Type   | Description                                                  |
-| ------------ | ------ | ------------------------------------------------------------ |
-| `type`       | string | The object store type, set to `"garage"` for Garage storage. |
-| `config`     | object | Configuration specific to Garage storage.                    |
-| `endpoint`   | string | The endpoint of the Garage server (e.g., `localhost:3900`).  |
-| `access_key` | string | The access key for Garage authentication.                    |
-| `secret_key` | string | The secret key for Garage authentication.                    |
-| `secure`     | bool   | Whether to use HTTPS (default: `false`).                     |
+| Key                 | Type   | Description                                                  |
+| ------------------- | ------ | ------------------------------------------------------------ |
+| `type`              | string | The object store type, set to `"garage"` for Garage storage. |
+| `config`            | object | Configuration specific to Garage storage.                    |
+| `config.endpoint`   | string | The endpoint of the Garage server (e.g., `localhost:3900`).  |
+| `config.access_key` | string | The access key for Garage authentication.                    |
+| `config.secret_key` | string | The secret key for Garage authentication.                    |
+| `config.secure`     | bool   | Whether to use HTTPS (default: `false`).                     |
 
 ## 6. **authentication**
 
@@ -362,19 +362,19 @@ Configures authentication settings, including OAuth integration and token expira
 }
 ```
 
-| Key                             | Type    | Description                                                              |
-| ------------------------------- | ------- | ------------------------------------------------------------------------ |
-| `signing_secret_key`            | string  | The secret key used to sign JWT tokens (to be generated manually).       |
-| `refresh_signing_secret_key`    | string  | The secret key used to sign refresh tokens (to be generated manually).   |
-| `encryption_secret_key`         | string  | The key used for token encryption (to be generated manually).            |
-| `signing_algorithm`             | string  | The algorithm used to sign JWT tokens (default: `HS256`).                |
-| `encryption_algorithm`          | string  | The algorithm used for token encryption (default: `A256GCM`).            |
-| `encrypt_jwt`                   | bool    | Whether to return the access token as a JWT (False) or JWE (True).       |
-| `access_token_expire_minutes`   | integer | Expiry time of the access token in minutes (default: `30`).              |
-| `refresh_token_expire_minutes`  | integer | Expiry time of the refresh token in minutes (default: `129600` - 90 days). |
-| `recovery_token_expire_minutes` | integer | Expiry time of the recovery token in minutes (default: `15`).            |
-| `otp_nonce_expire_minutes`      | integer | Expiry time for OTP nonces in minutes (default: `5`).                    |
-| `oauth`                         | object  | OAuth provider configurations (Google, Microsoft, Facebook).             |
+| Key                             | Type    | Description                                                                                                  |
+| ------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
+| `signing_secret_key`            | string  | The secret key used to sign JWT tokens (to be generated manually).                                           |
+| `refresh_signing_secret_key`    | string  | The secret key used to sign refresh tokens (to be generated manually).                                       |
+| `encryption_secret_key`         | string  | The key used for token encryption (to be generated manually).                                                |
+| `signing_algorithm`             | string  | The algorithm used to sign JWT tokens (default: `HS256`).                                                    |
+| `encryption_algorithm`          | string  | The algorithm used for token encryption (default: `A256GCM`).                                                |
+| `encrypt_jwt`                   | bool    | Whether to return the access token as a JWT (False) or JWE (True).                                           |
+| `access_token_expire_minutes`   | integer | Expiry time of the access token in minutes (default: `30`).                                                  |
+| `refresh_token_expire_minutes`  | integer | Expiry time of the refresh token in minutes (default: `129600` - 90 days).                                     |
+| `recovery_token_expire_minutes` | integer | Expiry time of the recovery token in minutes (default: `15`).                                                |
+| `otp_nonce_expire_minutes`      | integer | Expiry time for OTP nonces in minutes (default: `5`).                                                        |
+| `oauth`                         | object  | OAuth provider configurations (Google, Microsoft, Facebook). See [Open Authentication](#open-authentication) |
 
 ### Open Authentication
 
