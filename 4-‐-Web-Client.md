@@ -57,16 +57,16 @@ For Windows (PowerShell) users:
 
 ```powershell
 # Replace `http://localhost:8081/api` with your central server's API endpoint.
-$env:NEXT_PUBLIC_CENTRAL_SERVER_ENDPOINT="http://localhost:8081/api"; npm run clientgen  # For NPM users
-$env:NEXT_PUBLIC_CENTRAL_SERVER_ENDPOINT="http://localhost:8081/api"; bun run clientgen  # For Bun users
+$env:NEXT_PUBLIC_CENTRAL_SERVER_ENDPOINT="http://localhost:8081"; npm run clientgen  # For NPM users
+$env:NEXT_PUBLIC_CENTRAL_SERVER_ENDPOINT="http://localhost:8081"; bun run clientgen  # For Bun users
 ```
 
 For Linux (Bash) users:
 
 ```bash
 # Replace `http://localhost:8081/api` with your central server's API endpoint.
-NEXT_PUBLIC_CENTRAL_SERVER_ENDPOINT="http://localhost:8081/api" npm run clientgen  # For NPM users
-NEXT_PUBLIC_CENTRAL_SERVER_ENDPOINT="http://localhost:8081/api" bun run clientgen  # For Bun users
+NEXT_PUBLIC_CENTRAL_SERVER_ENDPOINT="http://localhost:8081" npm run clientgen  # For NPM users
+NEXT_PUBLIC_CENTRAL_SERVER_ENDPOINT="http://localhost:8081" bun run clientgen  # For Bun users
 ```
 
 > [!TIP]
