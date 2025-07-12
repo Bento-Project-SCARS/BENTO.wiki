@@ -13,7 +13,8 @@ This configuration file is used for the central server. Below is a detailed desc
     "connection": {
         "host": "0.0.0.0",
         "port": 8081,
-        "base_url": "http://localhost:8080"
+        "base_url": "http://localhost:8080",
+        "gemini_api_key": "YOUR_GEMINI_API_KEY"
     },
     "logging": {
         "file_logging_enabled": true,
@@ -108,15 +109,17 @@ Defines the connection details for the central server.
 "connection": {
     "host": "0.0.0.0",
     "port": 8081,
-    "base_url": "http://localhost:8080"
+    "base_url": "http://localhost:8080",
+    "gemini_api_key": "YOUR_GEMINI_API_KEY"
 }
 ```
 
-| Key        | Type    | Description                                                                                                             |
-| ---------- | ------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `host`     | string  | The host address where the server listens. Set to `0.0.0.0` by default to allow connections from any network interface. |
-| `port`     | integer | The port on which the server listens (default: `8081`).                                                                 |
-| `base_url` | string  | The external URL of the frontend/web client (e.g., `http://localhost:8080`).                                            |
+| Key              | Type    | Description                                                                                                             |
+| ---------------- | ------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `host`           | string  | The host address where the server listens. Set to `0.0.0.0` by default to allow connections from any network interface. |
+| `port`           | integer | The port on which the server listens (default: `8081`).                                                                 |
+| `base_url`       | string  | The external URL of the frontend/web client (e.g., `http://localhost:8080`).                                            |
+| `gemini_api_key` | string  | The API key for Google Gemini (AI Chat)                                                                                 |
 
 ## 3. **logging**
 
