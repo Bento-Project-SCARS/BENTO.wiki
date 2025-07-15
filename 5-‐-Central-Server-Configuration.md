@@ -4,6 +4,11 @@ This configuration file is used for the central server. Below is a detailed desc
 
 ```jsonc
 {
+    "ai": {
+        "enabled": false,
+        "gemini_api_key": "your-gemini-api-key-here",
+        "gemini_model": "gemini-2.5-flash-lite-preview-06-17"
+    },
     "debug": {
         "enabled": false,
         "logenv_optout": true,
@@ -13,8 +18,7 @@ This configuration file is used for the central server. Below is a detailed desc
     "connection": {
         "host": "0.0.0.0",
         "port": 8081,
-        "base_url": "http://localhost:8080",
-        "gemini_api_key": "YOUR_GEMINI_API_KEY"
+        "base_url": "http://localhost:8080"
     },
     "logging": {
         "file_logging_enabled": true,
@@ -81,7 +85,25 @@ This configuration file is used for the central server. Below is a detailed desc
 }
 ```
 
-## 1. **debug**
+## 1. **ai**
+
+```jsonc
+"ai": {
+    "enabled": false,
+    "gemini_api_key": "your-gemini-api-key-here",
+    "gemini_model": "gemini-2.5-flash-lite-preview-06-17"
+}
+```
+
+Contains information about features that utilize artificial intelligence. Currently, the system only supports [Google Gemini](https://gemini.google.com/).
+
+| Key              | Type   | Description                                             |
+| ---------------- | ------ | ------------------------------------------------------- |
+| `enabled`        | bool   | If True, AI features are enabled.                       |
+| `gemini_api_key` | string | The API key to use when connecting to Google Gemini.    |
+| `gemini_model`   | string | The model to use when communicating with Google Gemini. |
+
+## 2. **debug**
 
 ```jsonc
 "debug": {
@@ -101,7 +123,7 @@ Controls the debugging features of the application. These settings are primarily
 | `show_sql`      | bool | Logs SQL queries when enabled (default: `False`).                                                                     |
 | `hot_reload`    | bool | Enables the `--reload` option of **uvicorn**, automatically restarting the server on code changes (default: `False`). |
 
-## 2. **connection**
+## 3. **connection**
 
 Defines the connection details for the central server.
 
@@ -121,7 +143,7 @@ Defines the connection details for the central server.
 | `base_url`       | string  | The external URL of the frontend/web client (e.g., `http://localhost:8080`).                                            |
 | `gemini_api_key` | string  | The API key for Google Gemini (AI Chat)                                                                                 |
 
-## 3. **logging**
+## 4. **logging**
 
 Configures the logging system.
 
@@ -147,7 +169,7 @@ Configures the logging system.
 | `log_format`           | string  | The format of the log messages. Uses Python's `logging` format. Default is `%(asctime)s:%(name)s:%(levelname)s:%(message)s`. |
 | `date_format`          | string  | The format for date/time in the log entries. Default is `"%d-%m-%y_%H-%M-%S"`.                                               |
 
-## 4. **database**
+## 5. **database**
 
 Defines the database configuration for the application. The system currently supports the following databases:
 
@@ -254,7 +276,7 @@ PostgreSQL is an open-source, object-relational database system known for its ro
 | `config.database`     | string  | The name of the database to use.                         |
 | `config.connect_args` | object  | Optional additional connection arguments for SQLAlchemy. |
 
-## 5. **object_store**
+## 6. **object_store**
 
 Configures the object storage system used to store files. These are used to store files such as images, exported reports, and other media. The system currently supports the following object stores:
 
@@ -362,7 +384,7 @@ Garage is a distributed object storage system. It provides an alternative to Min
 | `config.secret_key` | string | The secret key for Garage authentication.                    |
 | `config.secure`     | bool   | Whether to use HTTPS (default: `false`).                     |
 
-## 6. **authentication**
+## 7. **authentication**
 
 Configures authentication settings, including OAuth integration and token expiration times.
 
@@ -432,11 +454,7 @@ Google OAuth allows users to authenticate via their Google accounts.
 
 Support for Microsoft OAuth will be added in future releases. The configuration will be similar to the Google OAuth configuration.
 
-#### Facebook OAuth (Planned)
-
-Support for Facebook OAuth will be added in future releases. The configuration will be similar to the Google OAuth configuration.
-
-## 7. **security**
+## 8. **security**
 
 Security settings related to CORS, login lockouts, and failed login attempts.
 
@@ -462,7 +480,7 @@ Security settings related to CORS, login lockouts, and failed login attempts.
 | `failed_login_notify_attempts`  | integer | The number of failed login attempts before notifying admins.      |
 | `failed_login_lockout_minutes`  | integer | The duration (in minutes) of the lockout after failed attempts.   |
 
-## 8. **mailing**
+## 9. **mailing**
 
 Configures the email service. If disabled, account recovery emails are logged instead of being sent.
 
@@ -495,4 +513,4 @@ Configures the email service. If disabled, account recovery emails are logged in
 ## Additional Notes
 
 - **Key Generation**: Use the script `./scripts/secret.py` to generate secure keys for JWT signing and encryption. Run it with the `sign`, `secret`, or `refresh` argument to generate each key. You can specify the configuration file path using the `-c`/`--config` argument.
-- **OAuth**: Currently, only Google OAuth is implemented. Future versions will include Microsoft and Facebook OAuth support.
+- **OAuth**: Currently, only Google OAuth is implemented. Future versions will include Microsoft OAuth support.
