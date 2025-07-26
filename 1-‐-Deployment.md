@@ -34,6 +34,20 @@ To deploy the system in production mode, follow the steps below:
     docker compose up -d --build # If you are using Docker
     ```
 
+### Exposing the servers through Cloudflare Tunnels
+
+You will have to get your own Cloudflare Tunnel Connector Token. Follow the steps in
+[Cloudflared-web](https://github.com/WisdomSky/Cloudflared-web)'s documentation.
+
+You can use the Docker Compose file in `CentralServer/system/cloudflared`:
+
+```bash
+cd ./CentralServer/system/cloudflared
+docker-compose up -d
+```
+
+If the deployment is successful, you can now access the dashboard in [localhost:14333](http://localhost:14333).
+
 ## Deployment via Render
 
 Bento can also be deployed on [Render](https://render.com/). Follow these steps:
