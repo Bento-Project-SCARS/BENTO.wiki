@@ -39,14 +39,14 @@ To deploy the system in production mode, follow the steps below:
 You will have to get your own Cloudflare Tunnel Connector Token. Follow the steps in
 [Cloudflared-web](https://github.com/WisdomSky/Cloudflared-web)'s documentation.
 
-You can use the Docker Compose file in `CentralServer/system/cloudflared`:
+The Docker Compose file of the sytem already includes the `cloudflared` service. If
+the deployment is successful, you can now access the dashboard in [localhost:14333](http://localhost:14333)
+and set the routes of your web client and central server to the following:
 
-```bash
-cd ./CentralServer/system/cloudflared
-docker-compose up -d
-```
-
-If the deployment is successful, you can now access the dashboard in [localhost:14333](http://localhost:14333).
+| Component      | IP                   |
+| -------------- | -------------------- |
+| Central Server | `centralserver:8081` |
+| Web Client     | `webclient:8080`     |
 
 ## Deployment via Render
 
