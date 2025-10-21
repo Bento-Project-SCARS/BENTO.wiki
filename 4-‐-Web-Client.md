@@ -16,13 +16,13 @@ and is run via [NodeJS](https://nodejs.org) v23.6.0 or
 2. Clone the repository.
 
     ```bash
-    git clone https://github.com/Bento-Project-SCARS/ProjectSCARS.git
+    git clone https://github.com/BENTO-Project-SCARS/BENTO.git
     ```
 
 3. Navigate to the `WebClient` directory.
 
     ```bash
-    cd ProjectSCARS/WebClient
+    cd BENTO/WebClient
     ```
 
 4. Install dependencies.

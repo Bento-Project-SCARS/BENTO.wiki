@@ -20,13 +20,13 @@ The hard requirements are as follows:
 2. Clone the repository.
 
     ```bash
-    git clone https://github.com/Bento-Project-SCARS/ProjectSCARS.git
+    git clone https://github.com/BENTO-Project-SCARS/BENTO.git
     ```
 
 3. Navigate to the `CentralServer` directory.
 
     ```bash
-    cd ProjectSCARS/CentralServer
+    cd BENTO/CentralServer
     ```
 
 4. Install dependencies.
